@@ -1,0 +1,161 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Clothing site draft</title>
+<meta name="claude:search" content="Website preview for a old money style clothing shop. Phone-first landing page with a video placeholder hero, category and bestseller carousels, sample reviews, FAQ and a menu.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: full-screen moving hero, then quiet ivory sections with sideways shelves */
+:root{--ivory:#f6f3ec;--ink:#17160f;--green:#1f3a2d;--claret:#7b2432;--line:#d9d3c4;--white:#fbf9f4;
+--serif:"Newsreader","Cormorant Garamond",Georgia,serif;--sans:"Schibsted Grotesk",Helvetica,Arial,sans-serif;
+--pl:max(16px,env(safe-area-inset-left,0px));--pr:max(16px,env(safe-area-inset-right,0px))}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{background:var(--ivory);color:var(--ink);font:400 15px/1.55 var(--sans);overflow-x:hidden}
+h1,h2,h3,p{margin:0}a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid #c9a45c;outline-offset:3px}
+header{position:fixed;z-index:20;left:0;right:0;top:env(safe-area-inset-top,0px);display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:18px;padding-left:var(--pl);padding-right:var(--pr);color:var(--white);transition:background .3s,color .3s}
+header.solid{background:var(--ivory);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.logo{font:500 clamp(17px,5.4vw,26px)/1 var(--sans);letter-spacing:.09em}
+.icons{display:flex;gap:6px}.icons button{width:40px;height:40px;display:grid;place-items:center}
+svg.ic{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8}
+.hero{position:relative;height:100vh;height:100svh;min-height:580px;max-height:980px;background:#2b2a24;color:var(--white);display:flex;align-items:flex-end;overflow:hidden}
+.hero canvas,.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(#0006,#0000 22%,#0000 45%,#000b 78%,#000d)}
+.hero-copy{position:relative;z-index:1;width:100%;max-width:760px;padding-bottom:104px;padding-left:var(--pl);padding-right:var(--pr)}
+h1{font:300 clamp(40px,11.4vw,76px)/1.03 var(--serif);text-transform:uppercase;text-wrap:balance}
+.hero p{margin-top:16px;max-width:36ch;font-size:16px}
+.links{display:flex;flex-wrap:wrap;gap:8px 30px;margin-top:22px}
+.more{display:inline-flex;align-items:center;gap:12px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;padding-block:8px}
+section{padding-block:56px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:8px 16px;padding-left:var(--pl);padding-right:var(--pr);margin-bottom:18px}
+.head h2{font:500 14px/1.9 var(--sans);letter-spacing:.1em;text-transform:uppercase;max-width:18ch}
+.shelf{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pl) var(--pr);padding-inline:var(--pl) var(--pr);scrollbar-width:none}
+.shelf::-webkit-scrollbar{display:none}.shelf>*{flex:none;scroll-snap-align:start;min-width:0}
+.cat{position:relative;width:min(80vw,400px);aspect-ratio:2/3;overflow:hidden;color:var(--white)}
+.cat svg{position:absolute;inset:0;width:100%;height:100%}
+.cat-text{position:absolute;inset:auto 0 0;padding:90px 20px 22px;background:linear-gradient(#0000,#000b);display:grid;gap:6px}
+.cat em{font:300 34px/1.1 var(--serif)}.cat small{font-size:13px;max-width:30ch}
+.cat b{font-weight:400;font-size:13px;letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;gap:12px;margin-top:10px}
+.prod{width:min(62vw,280px)}.prod svg{display:block;width:100%;height:auto}
+.prod h3{font:300 21px/1.2 var(--serif);margin-top:12px}.prod p{font-variant-numeric:tabular-nums;margin-top:2px}
+.arrows{display:flex;gap:8px;padding-left:var(--pl);padding-right:var(--pr);margin-top:20px;justify-content:flex-end}
+.arrows button{width:44px;height:44px;border:1px solid var(--ink)}
+.reviews{background:var(--green);color:var(--white)}
+.quote{width:min(82vw,420px);border:1px solid #fbf9f455;padding:26px 22px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.quote blockquote{margin:0;font:300 25px/1.3 var(--serif)}.quote span{font-size:13px;opacity:.8}
+.note{font-size:12px;opacity:.7;margin-top:18px;padding-left:var(--pl);padding-right:var(--pr)}
+.wrap{max-width:720px;margin:0 auto;padding-left:var(--pl);padding-right:var(--pr)}
+.big{font:300 40px/1.1 var(--serif);margin-bottom:20px}
+details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}
+summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:18px;font-weight:500;cursor:pointer}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:20px}details[open] summary::after{content:"−"}
+details p{padding-bottom:18px;max-width:60ch}
+footer{background:var(--ink);color:var(--white);padding-block:56px 112px}
+form{display:flex;border-bottom:1px solid var(--white);margin:14px 0 36px}
+input{flex:1;min-width:0;background:none;border:0;padding:12px 0;font-size:16px}input::placeholder{color:#fbf9f499}
+form button{font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:24px}.cols div{display:grid;gap:8px;align-content:start}
+.cols strong{font-weight:500;letter-spacing:.1em;text-transform:uppercase;font-size:12px;opacity:.65}
+.fine{font-size:12px;opacity:.6;margin-top:36px}
+.float{position:fixed;z-index:15;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:10px;background:#26261fee;color:var(--white);padding:15px 22px;border-radius:18px;font-size:16px;box-shadow:0 8px 24px #0004}
+nav{position:fixed;inset:0;z-index:30;background:var(--ivory);overflow-y:auto;padding-block:calc(18px + env(safe-area-inset-top,0px)) 32px;padding-left:var(--pl);padding-right:var(--pr);visibility:hidden;translate:100% 0;transition:translate .35s,visibility .35s}
+nav.open{visibility:visible;translate:0 0}
+.nav-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+.nav-top button{width:40px;height:40px}
+nav ul{list-style:none;padding:0;margin:0}nav li button{width:100%;display:flex;justify-content:space-between;align-items:center;padding-block:15px;border-bottom:1px solid var(--line);font:300 30px/1.2 var(--serif);text-align:left}
+.sub{display:grid;gap:12px;margin-top:28px;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.ph{display:grid;place-items:center;background:#b9b6ae;color:#2c2b27;font-size:13px}.cat .ph{position:absolute;inset:0}.ph.p{aspect-ratio:3/4;background:#dedbd3}
+.more{text-decoration:underline;text-underline-offset:5px}.hero .ph{position:absolute;inset:0;background:#55534d;color:#fff;align-content:center;padding-bottom:30%}
+</style>
+
+<header id="top">
+  <a class="logo" href="#home">BRAND NAME</a>
+  <div class="icons">
+    <button aria-label="Search (preview only)"><svg class="ic" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg></button>
+    <button aria-label="Bag (preview only)"><svg class="ic" viewBox="0 0 24 24"><path d="M4 8h16v13H4zM8.500 10V6a3.500 3.500 0 0 1 7 0v4"/></svg></button>
+    <button id="openMenu" aria-label="Open menu" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
+  </div>
+</header>
+
+<nav id="menu" aria-label="Main menu">
+  <div class="nav-top"><span class="logo">BRAND NAME</span><button id="closeMenu" aria-label="Close menu"><svg class="ic" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+  <ul>
+    <li><button>New arrivals </button></li><li><button>Knitwear </button></li><li><button>Tailoring </button></li>
+    <li><button>Tennis </button></li><li><button>Accessories </button></li>
+  </ul>
+  <div class="sub"><span>Our story</span><span>Sizing guide</span><span>Contact</span></div>
+</nav>
+
+<main id="home">
+  <div class="hero">
+    <div class="ph "><video autoplay muted loop playsinline>
+    <source src="Hero vid.mp4" type="video/mp4">
+  </video></div>
+    <div class="hero-copy">
+      <h1>Headline goes here</h1>
+      <p>A short line about the brand goes here.</p>
+      <div class="links"><a class="more" href="#shop">Shop the collection </a><a class="more" href="#best">Bestsellers </a></div>
+    </div>
+  </div>
+
+  <section id="shop">
+    <div class="head"><h2>Categories</h2><a class="more" href="#best">Shop bestsellers </a></div>
+    <div class="shelf" tabindex="0"><a class="cat" href="#best"><div class="ph "><span>Photo: knitwear</span></div><span class="cat-text"><em>Knitwear</em><b>Shop now</b></span></a><a class="cat" href="#best"><div class="ph "><span>Photo: tailoring</span></div><span class="cat-text"><em>Tailoring</em><b>Shop now</b></span></a><a class="cat" href="#best"><div class="ph "><span>Photo: tennis</span></div><span class="cat-text"><em>Tennis</em><b>Shop now</b></span></a><a class="cat" href="#best"><div class="ph "><span>Photo: accessories</span></div><span class="cat-text"><em>Accessories</em><b>Shop now</b></span></a></div>
+  </section>
+
+  <section id="best" style="padding-top:8px">
+    <div class="head"><h2>Best sellers</h2><a class="more" href="#best">View all </a></div>
+    <div class="shelf" id="bestShelf" tabindex="0"><article class="prod"><div class="ph p"><span>Product photo</span></div><h3>Product name 1</h3><p>$00</p></article><article class="prod"><div class="ph p"><span>Product photo</span></div><h3>Product name 2</h3><p>$00</p></article><article class="prod"><div class="ph p"><span>Product photo</span></div><h3>Product name 3</h3><p>$00</p></article><article class="prod"><div class="ph p"><span>Product photo</span></div><h3>Product name 4</h3><p>$00</p></article><article class="prod"><div class="ph p"><span>Product photo</span></div><h3>Product name 5</h3><p>$00</p></article><article class="prod"><div class="ph p"><span>Product photo</span></div><h3>Product name 6</h3><p>$00</p></article></div>
+    <div class="arrows"><button data-d="-1" aria-label="Previous">←</button><button data-d="1" aria-label="Next">→</button></div>
+  </section>
+
+  <section class="reviews">
+    <div class="head"><h2>Reviews</h2></div>
+    <div class="shelf" tabindex="0">
+      <div class="quote"><blockquote>Customer review goes here.</blockquote><span>Customer name</span></div>
+      <div class="quote"><blockquote>Customer review goes here.</blockquote><span>Customer name</span></div>
+      <div class="quote"><blockquote>Customer review goes here.</blockquote><span>Customer name</span></div>
+    </div>
+    <p class="note">Placeholder reviews.</p>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 class="big">FAQ</h2>
+      <details><summary>How long does shipping take?</summary><p>Answer goes here.</p></details>
+      <details><summary>Can I return an item?</summary><p>Answer goes here.</p></details>
+      <details><summary>How do sizes run?</summary><p>Answer goes here.</p></details>
+      <details><summary>How can I pay?</summary><p>Answer goes here.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2 class="big">Newsletter</h2>
+    <form id="join"><input type="email" id="email" placeholder="Your email" aria-label="Email" required><button type="submit">Join</button></form>
+    <div class="cols">
+      <div><strong>Shop</strong><span>Knitwear</span><span>Tailoring</span><span>Tennis</span><span>Accessories</span></div>
+      <div><strong>Help</strong><span>Shipping</span><span>Returns</span><span>Sizing</span><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></div>
+    </div>
+    <p class="fine">Draft layout. Name, text and prices are placeholders.</p>
+  </div>
+</footer>
+
+<a class="float" href="https://www.instagram.com/" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16v11H12l-5 4v-4H4z"/></svg>DM us</a>
+
+<script>
+const $=id=>document.getElementById(id), still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const head=$('top'),menu=$('menu');
+const solid=()=>head.classList.toggle('solid',scrollY>document.querySelector('.hero').offsetHeight-90);
+addEventListener('scroll',solid,{passive:true});solid();
+function setMenu(o){menu.classList.toggle('open',o);$('openMenu').setAttribute('aria-expanded',o);document.documentElement.style.overflow=o?'hidden':'';setTimeout(()=>(o?$('closeMenu'):$('openMenu')).focus({preventScroll:true}),o?360:0)}
+$('openMenu').onclick=()=>setMenu(true);$('closeMenu').onclick=()=>setMenu(false);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open'))setMenu(false)});
+document.querySelectorAll('.arrows button').forEach(b=>b.onclick=()=>$('bestShelf').scrollBy({left:b.dataset.d*$('bestShelf').clientWidth*.7,behavior:'smooth'}));
+$('join').onsubmit=e=>{e.preventDefault();e.target.querySelector('button').textContent='Preview only'};
+
+</script>
+
+</body></html>
